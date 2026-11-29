@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-11-29T09:50:13+00:00",
+  "updatedAt": "2026-11-29T10:45:26+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -997,6 +997,31 @@
         "Ютубер года": "Михаил Литвин",
         "Лучший Minecraft-стример": "5opka",
         "Человек-мем года": "Syslov171"
+      }
+    },
+    {
+      "id": "9530",
+      "author": "Cutierover",
+      "date": "2026-11-29",
+      "publishedAt": "2026-11-29T10:06:56+00:00",
+      "postUrl": "https://t.me/slay_awards/9530",
+      "votes": {
+        "SLAY King": "DangerLyoha",
+        "SLAY Queen": "ByOwl",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Avice",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "M3wsu",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "Sasavot",
+        "Пара года": "Enzzai & Whylollycry",
+        "Завоз года": "Пузырики Cutierover",
+        "Трек года": "Кондиции — VladRagovsky",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "",
+        "Человек-мем года": "Zloy"
       }
     }
   ]
