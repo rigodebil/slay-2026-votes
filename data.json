@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-11-30T14:04:45+00:00",
+  "updatedAt": "2026-11-30T15:17:35+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -1022,6 +1022,31 @@
         "Ютубер года": "Exile",
         "Лучший Minecraft-стример": "",
         "Человек-мем года": "Zloy"
+      }
+    },
+    {
+      "id": "9535",
+      "author": "Misolo",
+      "date": "2026-11-30",
+      "publishedAt": "2026-11-30T14:51:35+00:00",
+      "postUrl": "https://t.me/slay_awards/9535",
+      "votes": {
+        "SLAY King": "AnarAbdullaev",
+        "SLAY Queen": "Gaechka",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Daxak",
+        "Лучший multigaming-стример": "Sasavot",
+        "NEXT GEN": "Misolo",
+        "Лучший IRL-стример": "AnarAbdullaev",
+        "Проект года на Twitch": "Восхождение на пик Ленина",
+        "Аудитория года": "AnarAbdullaev",
+        "Пара года": "Gaechka & Strogo",
+        "Завоз года": "У Strogo сгорел ПК от гранат",
+        "Трек года": "Прости я не знаю — SeregaPirat",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Михаил Литвин",
+        "Лучший Minecraft-стример": "Zloy",
+        "Человек-мем года": "Misolo"
       }
     }
   ]
