@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-12-01T10:28:51+00:00",
+  "updatedAt": "2026-12-01T12:45:21+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -1047,6 +1047,31 @@
         "Ютубер года": "Михаил Литвин",
         "Лучший Minecraft-стример": "Zloy",
         "Человек-мем года": "Misolo"
+      }
+    },
+    {
+      "id": "9539",
+      "author": "M3wsu",
+      "date": "2026-12-01",
+      "publishedAt": "2026-12-01T12:10:29+00:00",
+      "postUrl": "https://t.me/slay_awards/9539",
+      "votes": {
+        "SLAY King": "DangerLyoha",
+        "SLAY Queen": "ByOwl",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Avice",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "M3wsu",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "Sasavot",
+        "Пара года": "Gaechka & Strogo",
+        "Завоз года": "Gaechka и Strogo косплеят Таноса и Халка",
+        "Трек года": "Кондиции — VladRagovsky",
+        "Косплеер года": "Gaechka",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "Kelien",
+        "Человек-мем года": "Zloy"
       }
     }
   ]
