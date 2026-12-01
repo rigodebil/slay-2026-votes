@@ -91,6 +91,8 @@
     .voter-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(255,121,0,.36);border-radius:9px;color:#ffd2a6;background:rgba(255,121,0,.11);font:700 10px/1.2 Montserrat,Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .15s ease,border-color .15s ease}
     .voter-toggle:hover,.voter-toggle[aria-expanded="true"]{border-color:rgba(255,121,0,.55);color:#fff2b0;background:rgba(255,121,0,.12)}
     .voter-toggle .toggle-count{color:var(--orange-bright);font-variant-numeric:tabular-nums}
+    .voter-toggle:after{width:6px;height:6px;margin:0 1px 3px 3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;content:"";transform:rotate(45deg);transition:transform .18s ease}
+    .voter-toggle[aria-expanded="true"]:after{margin-bottom:-2px;transform:rotate(225deg)}
     .special-badge{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid rgba(255,121,0,.4);border-radius:999px;color:#ffe995;background:rgba(255,121,0,.1);font-size:9px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
     .voter-list{margin:9px 0 3px;padding:10px 12px;border:1px solid rgba(255,121,0,.28);border-radius:11px;background:rgba(4,8,14,.5)}
     .voter-list ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
