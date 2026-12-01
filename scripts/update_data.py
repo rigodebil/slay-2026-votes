@@ -25,6 +25,7 @@ def canon(c,v):
  if c=='Трек года':
   q=re.findall(r'[«“\"](.*?)[»”\"]',v); title=clean(q[-1] if q else v); before=v[:v.rfind(q[-1])] if q else '';after=v[v.rfind(q[-1])+len(q[-1])+1:] if q else '';m=re.search(r'от\s+(.+)$',after);artist=clean(m.group(1)) if m else clean(before.split('—')[0]).strip(' —')
   if title.casefold()=='туса медуза':
+   artist=re.sub(r'\bвовы\s+солодкова\b','Вова Солодков',artist,flags=re.I)
    names=[clean(part) for part in re.split(r'\s*(?:,|и)\s*',artist,flags=re.I) if clean(part)]
    if len(names)==3 and [name.casefold() for name in names]==['5opka','mellsher','вова солодков']:
     artist='5opka, Mellsher и Вова Солодков'
