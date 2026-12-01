@@ -77,7 +77,7 @@ def main():
             return value[6:10] + '-' + value[3:5] + '-' + value[:2]
         return value
 
-    known_authors = {'9443': 'DanilaGorilla', '9448': 'Exile', '9474': 'DmitryLixxx'}
+    known_authors = {'9443': 'DanilaGorilla', '9448': 'Exile', '9474': 'DmitryLixxx', '9515': 'AnarAbdullaev', '9520': 'ImDankar', '9521': 'Guacamolemolly', '9533': 'Morphilina'}
     existing = {
         str(ballot['id']): ballot
         for ballot in data.get('ballots', [])
@@ -116,7 +116,7 @@ def main():
                 continue
 
             votes = extract(text)
-            voter = author(text)
+            voter = author(text) or known_authors.get(message_id, '')
             if voter and set(votes) == set(CATS):
                 existing[message_id] = {
                     'id': message_id,
