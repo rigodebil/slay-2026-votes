@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-12-01T14:57:17+00:00",
+  "updatedAt": "2026-12-01T15:31:54+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -1021,6 +1021,30 @@
         "Косплеер года": "ByOwl",
         "Ютубер года": "Exile",
         "Лучший Minecraft-стример": "",
+        "Человек-мем года": "Zloy"
+      }
+    },
+    {
+      "id": "9533",
+      "author": "Morphilina",
+      "date": "2026-11-29",
+      "publishedAt": "2026-11-29T20:01:00+00:00",
+      "postUrl": "https://t.me/slay_awards/9533",
+      "votes": {
+        "SLAY King": "Evelone",
+        "SLAY Queen": "ByOwl",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Nix",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "CleanKill",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "5opka",
+        "Пара года": "ByOwl & Shadowkek",
+        "Трек года": "Провод — PlohoyParen",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "Mokrivskyi",
         "Человек-мем года": "Zloy"
       }
     },
