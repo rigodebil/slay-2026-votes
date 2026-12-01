@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-12-01T15:37:00+00:00",
+  "updatedAt": "2026-12-01T15:40:44+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -900,6 +900,31 @@
       }
     },
     {
+      "id": "9515",
+      "author": "AnarAbdullaev",
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T19:30:22+00:00",
+      "postUrl": "https://t.me/slay_awards/9515",
+      "votes": {
+        "SLAY King": "Deepins",
+        "SLAY Queen": "Gensyxa",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Ramzes",
+        "Лучший multigaming-стример": "Recrent",
+        "NEXT GEN": "",
+        "Лучший IRL-стример": "Enzzai",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "AnarAbdullaev",
+        "Пара года": "Enzzai & Whylollycry",
+        "Завоз года": "Егорик разрушает комнаты стримеров",
+        "Трек года": "Привет — Akyuliych и Молодой Платон",
+        "Косплеер года": "Gaechka",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "5opka",
+        "Человек-мем года": "Misolo"
+      }
+    },
+    {
       "id": "9517",
       "author": "DeadP47",
       "date": "2026-11-26",
@@ -922,6 +947,56 @@
         "Ютубер года": "Топлес",
         "Лучший Minecraft-стример": "5opka",
         "Человек-мем года": "5opka"
+      }
+    },
+    {
+      "id": "9520",
+      "author": "ImDankar",
+      "date": "2026-11-26",
+      "publishedAt": "2026-11-26T18:01:32+00:00",
+      "postUrl": "https://t.me/slay_awards/9520",
+      "votes": {
+        "SLAY King": "DangerLyoha",
+        "SLAY Queen": "MorpheYa",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Rostislav999",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "Андрей Гайдулян",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "5opka",
+        "Пара года": "NelyaRay & Stintik",
+        "Завоз года": "Егорик разрушает комнаты стримеров",
+        "Трек года": "Провод — PlohoyParen",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Nowkie",
+        "Лучший Minecraft-стример": "5opka",
+        "Человек-мем года": "5opka"
+      }
+    },
+    {
+      "id": "9521",
+      "author": "Guacamolemolly",
+      "date": "2026-11-27",
+      "publishedAt": "2026-11-27T09:52:13+00:00",
+      "postUrl": "https://t.me/slay_awards/9521",
+      "votes": {
+        "SLAY King": "RavshanN",
+        "SLAY Queen": "MorpheYa",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "LenaGol0vach",
+        "Лучший multigaming-стример": "Recrent",
+        "NEXT GEN": "Syslov171",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "Выживание в Африке",
+        "Аудитория года": "5opka",
+        "Пара года": "Guacamolemolly & Valyusha",
+        "Завоз года": "Syslov171 х Ноги Сусляшки",
+        "Трек года": "ТУСА МЕДУЗА — 5opka, Mellsher, Вова Солодков",
+        "Косплеер года": "UraniumRR",
+        "Ютубер года": "EgorikShkred",
+        "Лучший Minecraft-стример": "5opka",
+        "Человек-мем года": "Syslov171"
       }
     },
     {
@@ -1021,6 +1096,31 @@
         "Косплеер года": "ByOwl",
         "Ютубер года": "Exile",
         "Лучший Minecraft-стример": "",
+        "Человек-мем года": "Zloy"
+      }
+    },
+    {
+      "id": "9533",
+      "author": "Morphilina",
+      "date": "2026-11-29",
+      "publishedAt": "2026-11-29T20:01:01+00:00",
+      "postUrl": "https://t.me/slay_awards/9533",
+      "votes": {
+        "SLAY King": "Evelone",
+        "SLAY Queen": "ByOwl",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Nix",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "CleanKill",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "5opka",
+        "Пара года": "ByOwl & Shadowkek",
+        "Завоз года": "",
+        "Трек года": "Провод — PlohoyParen",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "Mokrivskyi",
         "Человек-мем года": "Zloy"
       }
     },
