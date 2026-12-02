@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-12-02T12:53:55+00:00",
+  "updatedAt": "2026-12-02T15:07:53+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -1171,6 +1171,31 @@
         "Косплеер года": "Gaechka",
         "Ютубер года": "Exile",
         "Лучший Minecraft-стример": "Kelien",
+        "Человек-мем года": "Zloy"
+      }
+    },
+    {
+      "id": "9544",
+      "author": "Syslov171",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T14:01:01+00:00",
+      "postUrl": "https://t.me/slay_awards/9544",
+      "votes": {
+        "SLAY King": "Leva2k",
+        "SLAY Queen": "Gaechka",
+        "Лучший CS-стример": "DmitryLixxx",
+        "Лучший Dota-стример": "",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "Syslov171",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "Выживание в Африке",
+        "Аудитория года": "Guacamolemolly",
+        "Пара года": "Enzzai & Whylollycry",
+        "Завоз года": "Утренний вечер» Syslov171",
+        "Трек года": "Пить / Тупить — Stintik и Bratishkin",
+        "Косплеер года": "Stoun_m",
+        "Ютубер года": "Вася Вписка",
+        "Лучший Minecraft-стример": "",
         "Человек-мем года": "Zloy"
       }
     }
