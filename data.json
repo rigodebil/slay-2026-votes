@@ -1,6 +1,6 @@
 {
   "source": "https://t.me/s/slay_awards",
-  "updatedAt": "2026-12-05T11:42:33+00:00",
+  "updatedAt": "2026-12-05T12:43:06+00:00",
   "ballots": [
     {
       "id": "9445",
@@ -1197,6 +1197,56 @@
         "Ютубер года": "Вася Вписка",
         "Лучший Minecraft-стример": "",
         "Человек-мем года": "Syslov171"
+      }
+    },
+    {
+      "id": "9549",
+      "author": "UraniumRR",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T13:40:18+00:00",
+      "postUrl": "https://t.me/slay_awards/9549",
+      "votes": {
+        "SLAY King": "Deepins",
+        "SLAY Queen": "ByOwl",
+        "Лучший CS-стример": "Strogo",
+        "Лучший Dota-стример": "Avice",
+        "Лучший multigaming-стример": "DangerLyoha",
+        "NEXT GEN": "CleanKill",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "5opka",
+        "Пара года": "Enzzai & Whylollycry",
+        "Завоз года": "Gaechka и Strogo косплеят Таноса и Халка",
+        "Трек года": "Прости я не знаю — SeregaPirat",
+        "Косплеер года": "UraniumRR",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "Edison",
+        "Человек-мем года": "Zloy"
+      }
+    },
+    {
+      "id": "9557",
+      "author": "Ramzes",
+      "date": "2026-12-04",
+      "publishedAt": "2026-12-04T19:23:55+00:00",
+      "postUrl": "https://t.me/slay_awards/9557",
+      "votes": {
+        "SLAY King": "RavshanN",
+        "SLAY Queen": "Tati & Lizokssk",
+        "Лучший CS-стример": "Chopper",
+        "Лучший Dota-стример": "Solo",
+        "Лучший multigaming-стример": "Recrent",
+        "NEXT GEN": "CleanKill",
+        "Лучший IRL-стример": "Leva2k",
+        "Проект года на Twitch": "BetBoom Медиа Класико",
+        "Аудитория года": "Paradeev1ch",
+        "Пара года": "Enzzai & Whylollycry",
+        "Завоз года": "Егорик разрушает комнаты стримеров",
+        "Трек года": "КТО ПИШЕТ??? — Tenderlybae",
+        "Косплеер года": "ByOwl",
+        "Ютубер года": "Exile",
+        "Лучший Minecraft-стример": "5opka",
+        "Человек-мем года": ""
       }
     }
   ]
