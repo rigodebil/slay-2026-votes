@@ -83,7 +83,7 @@ def main():
             return value[6:10] + '-' + value[3:5] + '-' + value[:2]
         return value
 
-    known_authors = {'9443': 'DanilaGorilla', '9448': 'Exile', '9474': 'DmitryLixxx', '9515': 'AnarAbdullaev', '9520': 'ImDankar', '9521': 'Guacamolemolly', '9533': 'Morphilina'}
+    known_authors = {'9443': 'DanilaGorilla', '9448': 'Exile', '9474': 'DmitryLixxx', '9515': 'AnarAbdullaev', '9520': 'ImDankar', '9521': 'Guacamolemolly', '9533': 'Morphilina', '9549': 'UraniumRR', '9557': 'Ramzes'}
     existing = {
         str(ballot['id']): ballot
         for ballot in data.get('ballots', [])
