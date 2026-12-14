@@ -10,173 +10,152 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>SLAY 2026 — рейтинг голосований</title>
   <style>
-    :root{color-scheme:dark;--black:#090909;--orange:#ff7900;--orange-bright:#ff941f;--amber:#ffc078;--panel:rgba(19,18,17,.94);--line:rgba(255,255,255,.1);--ink:#f5f4f2;--muted:#a9a5a0;--shadow:0 22px 58px rgba(0,0,0,.42)}
+    :root{color-scheme:dark;--bg:#101012;--surface:#19191c;--raised:#232326;--line:#ffffff17;--text:#f6f5f2;--secondary:#c6c5c6;--muted:#a19fa4;--accent:#ff893d;--ease:cubic-bezier(.22,1,.36,1)}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{min-width:320px;min-height:100vh;margin:0;background:radial-gradient(ellipse at 8% 0%,rgba(255,121,0,.15),transparent 37rem),radial-gradient(ellipse at 100% 16%,rgba(255,121,0,.09),transparent 34rem),var(--black);background-attachment:fixed;font:15px/1.5 Montserrat,Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
     [hidden]{display:none!important}
-    .word-wall{position:fixed;z-index:0;inset:0;width:100%;height:100%;opacity:.33;pointer-events:none}
-    main{position:relative;z-index:1;width:min(1380px,100%);margin:auto;padding:38px 28px 64px}
-    .hero{margin-bottom:20px}
-    .tag{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(255,121,0,.22);border-radius:999px;color:var(--orange-bright);background:rgba(255,121,0,.075);font-size:11px;font-weight:850;letter-spacing:.16em}
-    .tag:before{width:8px;height:8px;border-radius:50%;content:"";background:linear-gradient(135deg,var(--orange) 0 33%,var(--orange) 33% 66%,var(--orange-bright) 66%);box-shadow:0 0 14px rgba(255,121,0,.45)}
-    h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.02;margin:15px 0 9px}
-    .sub{max-width:760px;margin:0;color:#c3bfba;font-size:15px}
-    .status{display:inline-flex;align-items:center;gap:9px;margin-top:15px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:rgba(13,17,25,.78);font-size:11px}
-    .usage-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:980px;margin:18px 0 2px}
-    .usage-step{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(19,18,17,.75)}
-    .usage-number{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid rgba(255,121,0,.4);border-radius:50%;color:#ffd2a6;background:rgba(255,121,0,.13);font-size:12px;font-weight:850}
-    .usage-step p{display:grid;gap:2px;min-width:0;margin:0}
-    .usage-step strong{font-size:11px}
-    .usage-step small{color:var(--muted);font-size:10px;line-height:1.35}
-    .dot{width:8px;height:8px;border-radius:50%;background:#ff9b3d;box-shadow:0 0 12px rgba(55,214,122,.7);display:inline-block}
-    .nomination-carousel{position:relative;overflow:hidden;margin:18px 0 22px;padding:10px 14px 15px;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,rgba(255,105,20,.11),transparent 54%),linear-gradient(135deg,rgba(255,121,0,.075),transparent 44%),rgba(9,9,9,.76);box-shadow:0 18px 52px rgba(0,0,0,.38);backdrop-filter:blur(12px)}
-    .nomination-carousel:before{position:absolute;inset:0 0 auto;height:2px;content:"";background:linear-gradient(90deg,transparent,var(--orange),#ffb16b,var(--orange),transparent)}
-    .carousel-stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:0;max-width:900px;min-height:280px;margin:0 auto;perspective:900px}
-    .carousel-stage.carousel-turn-next .carousel-item--side:first-child{animation:carousel-next-left .44s cubic-bezier(.2,.72,.25,1) both}
-    .carousel-stage.carousel-turn-next .carousel-item--center{animation:carousel-next-center .44s cubic-bezier(.2,.72,.25,1) both}
-    .carousel-stage.carousel-turn-next .carousel-item--side:last-child{animation:carousel-next-right .44s cubic-bezier(.2,.72,.25,1) both}
-    .carousel-stage.carousel-turn-prev .carousel-item--side:first-child{animation:carousel-prev-left .44s cubic-bezier(.2,.72,.25,1) both}
-    .carousel-stage.carousel-turn-prev .carousel-item--center{animation:carousel-prev-center .44s cubic-bezier(.2,.72,.25,1) both}
-    .carousel-stage.carousel-turn-prev .carousel-item--side:last-child{animation:carousel-prev-right .44s cubic-bezier(.2,.72,.25,1) both}
-    @keyframes carousel-next-left{from{opacity:.25;transform:translateX(34px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes carousel-next-center{from{opacity:.35;transform:translateX(42px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
-    @keyframes carousel-next-right{from{opacity:.3;transform:translateX(62px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes carousel-prev-left{from{opacity:.3;transform:translateX(-62px)}to{opacity:1;transform:translateX(0)}}
-    @keyframes carousel-prev-center{from{opacity:.35;transform:translateX(-42px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
-    @keyframes carousel-prev-right{from{opacity:.25;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
-    .carousel-item{display:grid;place-items:center;min-width:0;padding:0;border:0;color:var(--ink);background:transparent;cursor:pointer}
-    .carousel-item:focus-visible,.carousel-arrow:focus-visible{outline:2px solid #ff9a42;outline-offset:4px;border-radius:12px}
-    .carousel-art{position:relative;display:grid;place-items:center;width:clamp(150px,23vw,270px);aspect-ratio:1;transition:transform .35s cubic-bezier(.2,.75,.25,1),filter .35s ease,opacity .35s ease}
-    .carousel-item--side .carousel-art{transform:scale(.7);filter:saturate(.72) brightness(.72);opacity:.55}
-    .carousel-item--center .carousel-art{filter:drop-shadow(0 16px 25px rgba(255,92,15,.2));opacity:1}
-    .carousel-icon{display:block;width:100%;height:100%;object-fit:contain}
-    .carousel-utility-icon{display:grid;place-items:center;width:78%;height:78%;border:1px solid rgba(255,142,61,.3);border-radius:32%;color:#ff9a48;background:radial-gradient(circle at 50% 28%,rgba(255,129,43,.23),rgba(19,9,5,.84) 66%);box-shadow:inset 0 0 36px rgba(255,107,19,.14),0 0 45px rgba(255,107,19,.12);font-size:clamp(58px,10vw,104px)}
-    .carousel-title{margin:-5px auto 0;text-align:center;color:#ff9343;font-family:Montserrat,Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(21px,3.8vw,34px);font-weight:900;letter-spacing:.055em;text-transform:uppercase}
-    .carousel-controls{display:flex;align-items:center;justify-content:center;gap:17px;margin-top:9px}
-    .carousel-arrow{display:flex;align-items:center;justify-content:center;gap:5px;min-width:80px;height:42px;padding:5px 8px;border:1px solid rgba(255,121,0,.28);border-radius:10px;color:#ffd2a6;background:rgba(255,121,0,.08);font:750 10px Montserrat,Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:transform .18s ease,filter .18s ease,border-color .18s ease}
-    .carousel-arrow:hover{transform:translateY(-1px);filter:brightness(1.2);border-color:rgba(255,121,0,.56)}
-    .carousel-arrow img{display:block;width:31px;height:27px;object-fit:contain}
-    .carousel-index{min-width:65px;color:#ff9343;font-family:Montserrat,Inter,"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:.02em;text-align:center;font-variant-numeric:tabular-nums}
-    .carousel-tip{margin:8px 0 0;color:#b8b2ac;font-size:10px;text-align:center}
-    .carousel-item-label{max-width:130px;margin:-13px auto 0;color:#c7c0b8;font-size:10px;font-weight:700;line-height:1.3;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
-    .carousel-item--side:hover .carousel-item-label{color:#fff}
-    .section-help{margin:-5px 0 14px;color:#b8b2ac;font-size:11px;line-height:1.5}
-    @media(prefers-reduced-motion:reduce){.carousel-stage [class*="carousel-item"]{animation:none!important}}
-    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 14px}
-    .section-heading h2{margin:0;font-size:clamp(21px,2.5vw,27px);letter-spacing:-.025em}
-    .eyebrow{margin:0 0 4px;color:var(--orange-bright);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
-    .hint{color:var(--muted);font-size:11px}
-    .ballot-counter{flex:0 0 auto;padding:7px 11px;border:1px solid rgba(255,121,0,.38);border-radius:999px;color:#ffd2a6;background:rgba(255,121,0,.13);font-size:11px;font-weight:750;white-space:nowrap}
-    .overall,.category-panel{position:relative;overflow:hidden;padding:22px 25px 17px;border:1px solid rgba(255,255,255,.12);border-radius:21px;background:linear-gradient(112deg,rgba(255,121,0,.17),transparent 48%),linear-gradient(290deg,rgba(255,121,0,.12),transparent 42%),var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
-    .overall:before,.category-panel:before{position:absolute;inset:0 0 auto;height:3px;content:"";background:linear-gradient(90deg,var(--orange),var(--orange) 53%,var(--orange-bright))}
-    .overall{margin-bottom:18px}
-    table{width:100%;border-collapse:collapse}
-    th{padding:11px 9px;border-bottom:1px solid rgba(255,255,255,.13);color:#a9a39c;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:left;text-transform:uppercase}
-    td{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.055);color:#e8e5e1;vertical-align:top}
-    tbody tr:last-child td{border-bottom:0}
-    tbody tr{transition:background .16s ease}
-    tbody tr:hover{background:rgba(255,255,255,.035)}
-    .num{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .vote-share{display:block;color:var(--muted);font-size:10px;font-weight:650;line-height:1.15}.num .vote-share{text-align:right}
-    .place{width:58px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .overall tbody tr:first-child{background:linear-gradient(90deg,rgba(255,121,0,.12),transparent 78%)}
-    .overall tbody tr:first-child td{color:var(--orange-bright);font-weight:850}
-    .category-panel{animation:appear .2s ease}
-    @keyframes appear{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-    .category-panel .section-heading{margin-bottom:16px}
-    .candidate-name{font-weight:700;overflow-wrap:anywhere}
-    .candidate-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
-    .voter-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(255,121,0,.36);border-radius:9px;color:#ffd2a6;background:rgba(255,121,0,.11);font:700 10px/1.2 Montserrat,Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .15s ease,border-color .15s ease}
-    .voter-toggle:hover,.voter-toggle[aria-expanded="true"]{border-color:rgba(255,121,0,.55);color:#fff2b0;background:rgba(255,121,0,.12)}
-    .voter-toggle .toggle-count{color:var(--orange-bright);font-variant-numeric:tabular-nums}
-    .voter-toggle:after{width:6px;height:6px;margin:0 1px 3px 3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;content:"";transform:rotate(45deg);transition:transform .18s ease}
-    .voter-toggle[aria-expanded="true"]:after{margin-bottom:-2px;transform:rotate(225deg)}
-    .special-badge{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid rgba(255,121,0,.4);border-radius:999px;color:#ffe995;background:rgba(255,121,0,.1);font-size:9px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
-    .voter-list{margin:9px 0 3px;padding:10px 12px;border:1px solid rgba(255,121,0,.28);border-radius:11px;background:rgba(4,8,14,.5)}
-    .voter-list ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-    .voter-list li{display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(255,255,255,.075);border-radius:8px;color:#e3e8ef;background:rgba(255,255,255,.035);font-size:10px}
-    .overall-category-votes li{justify-content:space-between;gap:12px;flex:1 1 210px;min-width:0}.overall-category-votes strong{color:var(--orange-bright);font-variant-numeric:tabular-nums;white-space:nowrap}
+    body{margin:0;background:var(--bg);color:var(--text);font:500 14px/1.5 Montserrat,Arial,sans-serif;font-variant-numeric:tabular-nums}
+    main{max-width:1360px;padding:0 40px 48px;margin:auto}
+    a,button,select{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}
+    button{border:0;background:none;padding:0}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    a:hover,button:hover{color:var(--accent)}
+    header,.brand,.toolbar,.section-heading,.carousel,.overall-category-line,.overall-voter-meta,.feed-card summary,.footer{display:flex;align-items:center;gap:16px}
+    header,.section-heading,.overall-category-line,.footer{justify-content:space-between}
+    header{padding:20px 0;border-bottom:1px solid var(--line)}
+    .brand{gap:12px;font-size:20px;font-weight:600;white-space:nowrap}
+    .brand svg{color:var(--accent);width:36px;height:28px}
+    .brand span{color:var(--accent)}
+    h1{font-size:14px;font-weight:500;border-left:1px solid var(--line);padding-left:16px;margin:0;color:var(--secondary)}
+    .toolbar{font-size:12px;color:var(--secondary)}
+    #status,.footer,.feed-meta,time,.ballot-counter,.section-help,.feed-intro,.choice-category,.choice-value--missing{color:var(--muted)}
+    .carousel{gap:8px;padding:20px 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+    .carousel:before{content:"SWINLINE";position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;font-size:min(14vw,176px);letter-spacing:-.05em;font-weight:600;color:transparent;-webkit-text-stroke:1px #ffffff0b;z-index:-1}
+    .arrow,.picker{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+    .arrow{flex:none;width:44px;height:44px}
+    .arrow:hover,.picker:hover,.voter-toggle:hover,.feed-card summary:hover{background:var(--raised)}
+    .arrow svg,.picker svg,.feed-source svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+    #carousel-stage{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;flex:1;min-width:0;touch-action:pan-y pinch-zoom}
+    .carousel-item{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:8px;border-radius:8px;text-wrap:balance;overflow-wrap:anywhere}
+    .carousel-item--side{color:var(--secondary);flex-direction:column;gap:4px;font-size:13px}
+    .carousel-item--side img{opacity:.68;transition:opacity .16s var(--ease)}
+    .carousel-item--side:hover img{opacity:1}
+    .carousel-icon{display:block;width:72px;height:64px;object-fit:contain}
+    .carousel-item--center .carousel-icon{width:128px;height:128px}
+    .carousel-item--center{text-align:left;font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.16}
+    .carousel-item small{display:block;font:500 13px/1.5 Montserrat,Arial,sans-serif;color:var(--accent);letter-spacing:0;margin-bottom:4px}
+    .carousel-turn-next,.carousel-turn-prev{animation:slide .28s var(--ease)}
+    .carousel-turn-prev{--offset:-12px}
+    @keyframes slide{from{opacity:.55;transform:translateX(var(--offset,12px))}}
+    .switch{display:flex;align-items:center;gap:24px;margin:16px 0 24px}
+    .switch button{min-height:44px;color:var(--secondary);border-bottom:2px solid transparent}
+    .switch button[aria-current],.switch button:hover,.picker.active{color:var(--accent);border-color:var(--accent)}
+    .picker{margin-left:auto;position:relative;display:flex;gap:12px;padding:0 16px;min-height:44px}
+    select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+    .picker:focus-within{outline:2px solid var(--accent)}
+    option{background:var(--surface);color:var(--text)}
+    .section-heading{gap:8px;flex-wrap:wrap}
+    h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+    .section-help,.feed-intro{margin:4px 0 16px;font-size:13px}
+    table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;background:var(--surface);border-radius:12px;overflow:hidden}
+    th,td{padding:12px 20px;vertical-align:top}
+    th{color:var(--secondary);font-size:12px;font-weight:500;background:var(--raised)}
+    th:first-child{width:88px}
+    th.num{width:112px}
+    td{border-top:1px solid var(--line)}
+    .place{color:var(--muted);padding-top:16px}
+    .medal{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:50%;font-weight:600;color:#f5c46b}
+    .m2{color:#cbd2de}.m3{color:#df986e}
+    .num{text-align:right}
+    td.num{font-size:20px;font-weight:600;padding-top:16px}
+    .vote-share{display:block;font-size:12px;color:var(--muted);font-weight:500}
+    tbody tr:hover,tbody tr:has(.candidate-tools [aria-expanded=true]){background:#ffffff04}
+    .featured-row td:first-child{box-shadow:inset 4px 0 var(--accent)}
+    .featured-row .candidate-name,.featured-row .num,.toggle-count,.overall-category-line strong{color:var(--accent)}
+    .candidate-name{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+    .scoreline{display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:24px}
+    .track{height:6px;border-radius:4px;background:#ffffff0e}
+    .track i{display:block;height:100%;min-width:2px;border-radius:inherit;background:#929297}
+    .leader i,.featured-row .track i{background:var(--accent)}
+    .voter-toggle{display:inline-flex;gap:8px;align-items:center;min-height:32px;color:var(--secondary);font-size:13px;border-radius:8px}
+    .voter-toggle:after,.feed-card summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .16s var(--ease)}
+    .voter-toggle[aria-expanded=true]:after,.feed-card[open] summary:after{transform:translateY(2px) rotate(225deg)}
+    .voter-list ul{margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+    .voter-list li{padding:12px;background:var(--bg);border-radius:8px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+    .voter-list a,.feed-source,.footer a{color:var(--secondary)}
+    .voter-list a:hover,.feed-source:hover,.footer a:hover{color:var(--accent)}
+    time{display:block;font-size:12px}
     .overall-category-votes>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
-    @media(max-width:1000px){.overall-category-votes>ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:760px){.overall-category-votes>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:460px){.overall-category-votes>ul{grid-template-columns:1fr}}
-    .overall-category-votes>ul>li{display:block;flex:initial;padding:8px;min-width:0}
-    .overall-category-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;font-weight:750}
-    .overall-category-voters{margin:8px 0 0;padding:8px;border-color:rgba(255,121,0,.2);background:rgba(0,0,0,.2)}
-    .overall-category-voters ul{display:flex;flex-direction:column;gap:6px}
-    .overall-category-voters li{display:flex;align-items:stretch;flex-direction:column;gap:5px;flex:1 1 auto;width:100%}
-    .overall-voter-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .overall-voter-choice{color:#e3e8ef;font-size:10px;line-height:1.35;overflow-wrap:anywhere}.overall-voter-choice strong{color:var(--orange-bright)}
-    .voter-list a{color:#ffd2a6;text-decoration:none;font-weight:750}.voter-list a:hover{color:var(--orange-bright);text-decoration:underline}.voter-list time{color:var(--muted);font-size:9px;white-space:nowrap}
-    .no-voters{margin:0;color:var(--muted);font-size:11px}
-    .featured-row{background:linear-gradient(100deg,#d95700 0%,#ff7900 52%,#ffb14f 100%)!important;box-shadow:inset 3px 0 0 #ffe0bd,inset -1px 0 0 rgba(255,255,255,.28)}
-    .featured-row td{background:transparent!important;color:#110b06!important;font-weight:900!important;border-bottom-color:rgba(0,0,0,.18)!important}
-    .special-row{background:linear-gradient(95deg,rgba(255,121,0,.16),rgba(255,121,0,.08) 54%,rgba(255,121,0,.12))!important;box-shadow:inset 3px 0 0 var(--orange-bright),inset 0 0 0 1px rgba(255,121,0,.18)}
-    .special-row td{font-weight:800}
-    .special-row .candidate-name{color:#ffe995}
-    .feed-panel{min-height:240px}
-    .feed-intro{margin:0 0 16px;color:var(--muted);font-size:12px}
-    .feed-open-hint{margin-left:auto;color:var(--orange-bright);font-size:10px;font-weight:750}
-    .feed-source{display:inline-flex;margin:0 16px 13px;padding:7px 10px;border:1px solid rgba(255,121,0,.35);border-radius:9px;color:#ffd2a6;background:rgba(255,121,0,.09);font-size:10px;font-weight:750;text-decoration:none}
-    .feed-source:hover{border-color:var(--orange-bright);color:#fff}
-    .feed-list{display:grid;gap:10px}
-    .feed-card{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(8,8,8,.46);overflow:hidden}
-    .feed-card[open]{border-color:rgba(255,121,0,.36);background:rgba(12,10,8,.72)}
-    .feed-card summary{display:flex;align-items:center;gap:12px;list-style:none;padding:14px 16px;cursor:pointer}
-    .feed-card summary::-webkit-details-marker{display:none}
-    .feed-card summary:after{content:"+";margin-left:auto;color:var(--orange-bright);font-size:20px;font-weight:600;line-height:1}
-    .feed-card[open] summary:after{content:"−"}
-    .feed-author{font-size:14px;font-weight:850}
-    .feed-meta{color:var(--muted);font-size:11px}
-    .ballot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:2px 16px 14px}
-    .ballot-choice{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
-    .choice-category{color:#a9a39c;font-size:10px}
-    .choice-value{color:#f0ece7;font-size:11px;font-weight:650;overflow-wrap:anywhere}
-    .ballot-choice--missing{opacity:.7}.ballot-choice--missing .choice-category{color:#827a72}.choice-value--missing{color:#b2aaa1;font-style:italic;font-weight:600}
-    .footer{margin:24px 2px 0;color:var(--muted);font-size:11px}
-    .footer a{color:var(--orange-bright);text-decoration-color:rgba(255,121,0,.45);text-underline-offset:3px}
-    .footer a:hover{color:#ffd2a6}
-    .error{color:#ff9b8a}
-    
-    @media(max-width:700px){.usage-guide{grid-template-columns:1fr;gap:7px;margin-top:13px}.usage-step{padding:9px 11px}.usage-step small{font-size:10px}.carousel-stage{grid-template-columns:.7fr 1.2fr .7fr;min-height:210px}.carousel-art{width:clamp(104px,32vw,200px)}.carousel-item--side .carousel-art{transform:scale(.66)}.carousel-item-label{max-width:86px;margin:-16px auto 0;font-size:8px}.carousel-controls{gap:8px}.carousel-arrow{min-width:68px;width:auto;height:34px;gap:2px;padding:4px 5px;font-size:9px}.carousel-arrow img{width:23px;height:22px}.carousel-index{min-width:50px;font-size:14px}.carousel-tip{font-size:9px}main{padding:26px 13px 42px}.sub{font-size:13px}.overall,.category-panel{padding:17px 12px 12px;border-radius:16px}.section-heading{align-items:flex-start}.section-heading h2{font-size:20px}.hint{max-width:140px;text-align:right}th{padding:9px 5px;font-size:9px}td{padding:9px 5px;font-size:12px}.place{width:38px}.voter-toggle{font-size:9px}.feed-card summary{align-items:flex-start;flex-wrap:wrap}.feed-meta{width:100%;padding-left:1px}.ballot-grid{grid-template-columns:1fr;padding:2px 12px 12px}.ballot-choice{grid-template-columns:minmax(105px,.75fr) minmax(0,1.25fr);gap:7px}.word-wall{opacity:.19}}
-    @media(max-width:700px){.feed-card summary{align-items:flex-start;flex-wrap:wrap}.feed-open-hint{width:100%;margin-left:0}.feed-meta{width:100%;padding-left:1px}.ballot-grid{grid-template-columns:1fr;padding:2px 12px 12px}.ballot-choice{grid-template-columns:minmax(105px,.75fr) minmax(0,1.25fr);gap:7px}}
-    @media print{body{background:#090909}.word-wall{opacity:.12}.nomination-carousel{break-inside:avoid}.category-panel,.overall,.feed-panel{box-shadow:none}}
+    .overall-category-line{align-items:flex-start;gap:8px}
+    strong{font-weight:600;white-space:nowrap}
+    .overall-category-voters ul,.overall-voter-meta{display:block}
+    .overall-category-voters li{padding:8px 0;border-top:1px solid var(--line);border-radius:0}
+    .overall-voter-choice{color:var(--secondary);margin-top:4px}
+    .feed-card{background:var(--surface);border-radius:12px;margin-bottom:8px}
+    .feed-card summary{padding:16px 20px;cursor:pointer;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .feed-card summary:after{margin-left:auto}
+    .feed-author{font-size:16px;font-weight:600}
+    .ballot-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:0 20px}
+    .ballot-choice{display:grid;grid-template-columns:2fr 3fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}
+    .feed-source{display:inline-block;margin:12px 20px 20px}
+    .footer{font-size:12px;flex-wrap:wrap;margin-top:24px}
+    .error{color:#ffa689}
+    @media(max-width:1100px){.overall-category-votes>ul{grid-template-columns:repeat(2,minmax(0,1fr))}.carousel-item--center .carousel-icon{width:96px;height:96px}main{padding:0 24px 32px}}
+    @media(max-width:800px){
+      main{padding:0 16px 32px}
+      header{flex-wrap:wrap;gap:8px;padding:16px 0}.toolbar{width:100%;justify-content:space-between}.brand{font-size:16px;gap:8px}h1{font-size:13px;padding-left:8px}
+      .carousel{padding:12px 0;gap:0}.arrow{width:40px;height:40px}
+      #carousel-stage{grid-template-columns:1fr 2fr 1fr}
+      .carousel-item{padding:0;flex-direction:column;text-align:center;gap:4px;font-size:18px;letter-spacing:0}
+      .carousel-item--side span:last-child{display:none}.carousel-icon{width:48px;height:48px}
+      .carousel-item--center .carousel-icon{height:80px;width:96px}.carousel-item small{font-size:12px}
+      .switch{font-size:13px;gap:12px;justify-content:space-between;margin:8px 0 16px}
+      .picker{padding:0 8px;gap:4px;margin:0}
+      .section-help,.feed-intro,.ballot-counter,.feed-meta{font-size:12px}
+      h2{font-size:20px}
+      th,td{padding:12px 4px}th:first-child{width:52px;padding-left:8px}td.place{padding-left:8px}
+      th.num{width:72px}.num{padding-right:8px}td.num{font-size:18px}
+      .scoreline{display:block}.track{margin:4px 0;height:4px}.candidate-name{font-size:14px}
+      .voter-toggle{min-height:36px;font-size:12px}
+      .ballot-grid,.overall-category-votes>ul{grid-template-columns:1fr}
+      .feed-card summary{display:grid;grid-template-columns:1fr auto;gap:4px;padding:16px}.feed-card summary:after{grid-column:2;grid-row:1/3}
+      .ballot-grid{padding:0 16px}.ballot-choice{font-size:12px}
+    }
+    @media(max-width:520px){.carousel-item--side{display:none}#carousel-stage{grid-template-columns:1fr}.switch{gap:4px;font-size:12px}.picker{padding:0 4px}.overall-category-votes>ul{margin-right:-60px;margin-left:-40px}.brand svg{width:24px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    #carousel-prev svg{transform:rotate(180deg)}
+    .picker svg{transform:rotate(90deg)}
+    @media(max-width:380px){.picker svg{display:none}.switch{font-size:11px}.toolbar{font-size:11px;gap:4px}}
   </style>
 </head>
 <body>
-  <svg class="word-wall" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-    <defs><linearGradient id="orange-outline" x1="0" y1="0" x2="1600" y2="850" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8a3100"/><stop offset=".48" stop-color="#ff7900"/><stop offset="1" stop-color="#ffc078"/></linearGradient></defs>
-    <g fill="#030303" stroke="url(#orange-outline)" stroke-width="4" paint-order="stroke fill" font-family="Montserrat,Arial,sans-serif" font-weight="900" text-anchor="middle">
-      <text x="260" y="210" font-size="118">SWINLINE</text><text x="820" y="155" font-size="92">SWINLINE</text><text x="1330" y="300" font-size="125">SWINLINE</text><text x="330" y="560" font-size="105">SWINLINE</text><text x="1000" y="690" font-size="128">SWINLINE</text><text x="1450" y="900" font-size="94">SWINLINE</text>
-    </g>
-  </svg>
   <main>
-    <header class="hero">
-      <div class="tag">SLAY AWARDS · SWINLINE</div>
-      <h1>Голоса стримеров</h1>
-      <p class="sub">Листай карусель номинаций, смотри общий зачёт и открытые бюллетени.</p>
-      <div class="status"><i class="dot"></i><span id="status">Загружаю данные…</span></div>
-      <div class="usage-guide" aria-label="Как пользоваться сайтом">
-        <div class="usage-step"><span class="usage-number">1</span><p><strong>Выбери раздел</strong><small>Стрелки, боковые значки или ← →</small></p></div>
-        <div class="usage-step"><span class="usage-number">2</span><p><strong>Смотри рейтинг</strong><small>Голоса и места — в таблице ниже</small></p></div>
-        <div class="usage-step"><span class="usage-number">3</span><p><strong>Открывай детали</strong><small>Кто голосовал, номинации и бюллетени</small></p></div>
-      </div>
+    <header>
+      <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 28" fill="currentColor"><path d="M0 24 10 4h7L7 24zm10 0L20 4h7L17 24zm10 0L30 4h6L26 24z"/></svg><div>SLAY <span>2026</span></div><h1>Голоса стримеров</h1></div>
+      <div class="toolbar"><span id="status" role="status">Загружаю данные…</span><a href="./classic.html">Старый дизайн</a></div>
     </header>
-    <nav class="nomination-carousel" id="carousel" aria-label="Карусель рейтингов"><div class="carousel-stage" id="carousel-stage"></div><div class="carousel-title" id="carousel-current-label" aria-live="polite">Общий зачёт</div><div class="carousel-controls"><button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Назад: предыдущий раздел" title="Перейти к предыдущему разделу"><img src="https://static.slay-award.ru/a3daddbc/_astro/slider-arrow-prev.B9lwEKWj.webp" alt=""><span>Назад</span></button><span class="carousel-index" id="carousel-index" aria-live="polite">1 / 18</span><button type="button" class="carousel-arrow" id="carousel-next" aria-label="Далее: следующий раздел" title="Перейти к следующему разделу"><img src="https://static.slay-award.ru/a3daddbc/_astro/slider-arrow-next.K0HjvHUQ.webp" alt=""><span>Далее</span></button></div><p class="carousel-tip">Нажми на боковую эмблему или «Назад / Далее». На телефоне разделы можно листать свайпом.</p></nav>
-    <section id="overall-panel" class="overall">
-      <div class="section-heading"><div><p class="eyebrow">Сводная таблица</p><h2>🏆 Общий зачёт</h2></div><span class="ballot-counter" id="ballotcount"></span></div>
-      <p class="section-help">Здесь суммированы голоса за стримеров во всех номинациях. Нажми «Номинации» у стримера, чтобы раскрыть его результаты по категориям и посмотреть, кто за него голосовал.</p>
+    <nav id="carousel" class="carousel" aria-label="Листать разделы">
+      <button class="arrow" id="carousel-prev" aria-label="Предыдущий раздел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="carousel-stage" aria-live="polite"></div>
+      <button class="arrow" id="carousel-next" aria-label="Следующий раздел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+    <nav class="switch" aria-label="Перейти к разделу">
+      <button data-section="overall">Общий зачёт</button>
+      <button data-section="feed">Бюллетени</button>
+      <label class="picker">Номинации <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><select id="jump" aria-label="Выбрать номинацию"><option value="" disabled selected>Выбрать номинацию</option></select></label>
+    </nav>
+    <section id="overall-panel">
+      <div class="section-heading"><h2>Рейтинг стримеров</h2><span class="ballot-counter" id="ballotcount"></span></div>
+      <p class="section-help">Открой «Номинации» под ником, чтобы увидеть разбивку голосов. Знак «=» означает общее место.</p>
       <table><thead><tr><th>Место</th><th>Стример</th><th class="num">Голоса</th></tr></thead><tbody id="overallrows"></tbody></table>
     </section>
-    <section id="feed-panel" class="overall feed-panel" hidden>
-      <div class="section-heading"><div><p class="eyebrow">Новые сверху</p><h2>Лента бюллетеней</h2></div><span class="ballot-counter" id="feedcount"></span></div>
-      <p class="feed-intro">Нажми на карточку, чтобы раскрыть бюллетень. Внутри есть ссылка на исходный пост в Telegram; первая карточка — самая новая.</p>
-      <div id="feed-list" class="feed-list"></div>
+    <section id="feed-panel" hidden>
+      <div class="section-heading"><h2>Последние бюллетени</h2><span class="ballot-counter" id="feedcount"></span></div>
+      <p class="feed-intro">Нажми на имя, чтобы увидеть все 16 номинаций. Время указано по Москве.</p>
+      <div id="feed-list"></div>
     </section>
-    <section id="category-panels" aria-live="polite"></section>
-    <p class="footer">В ленте показаны авторы и открытые бюллетени из публикаций Telegram, от новых к старым. Пары, проекты, события и треки учитываются как отдельные варианты. Источник: <a href="https://t.me/s/slay_awards">Telegram @slay_awards</a>. Иконки номинаций: <a href="https://slay-award.ru/#nominations-carousel" target="_blank" rel="noopener noreferrer">SLAY AWARD 2026</a>.</p>
+    <div id="category-panels"></div>
+    <footer class="footer"><span>SWINLINE · SLAY 2026</span><a href="https://t.me/s/slay_awards">Публикации @slay_awards</a><a href="https://slay-award.ru/#nominations-carousel">Эмблемы SLAY</a></footer>
   </main>
   <script>
     const cats=['SLAY King','SLAY Queen','Лучший CS-стример','Лучший Dota-стример','Лучший multigaming-стример','NEXT GEN','Лучший IRL-стример','Проект года на Twitch','Аудитория года','Пара года','Завоз года','Трек года','Косплеер года','Ютубер года','Лучший Minecraft-стример','Человек-мем года'];
@@ -201,9 +180,15 @@
     function rankLabel(items,index,medalFirst){
       const item=items[index];
       const tied=(index>0&&items[index-1].count===item.count)||(index+1<items.length&&items[index+1].count===item.count);
-      const medals={1:'🥇',2:'🥈',3:'🥉'};
-      const label=medalFirst&&medals[item.place]?medals[item.place]:String(item.place);
+      const label=medalFirst&&item.place<=3?'<span class="medal m'+item.place+'">'+item.place+'</span>':String(item.place);
       return label+(tied?'=':'');
+    }
+    function scoreline(item,entries,toggle){
+      return '<div class="scoreline"><div><div class="candidate-name">'+esc(item.name)+'</div><div class="candidate-tools">'+toggle+'</div></div><div aria-hidden="true" class="track'+(item.place===1?' leader':'')+'"><i style="width:'+100*item.count/entries[0].count+'%"></i></div></div>';
+    }
+    function ballotLabel(n){
+      const forms={one:'бюллетень',few:'бюллетеня',many:'бюллетеней'};
+      return n+' '+forms[new Intl.PluralRules('ru').select(n)];
     }
     function formatDate(value){
       const date=String(value||'');
@@ -259,16 +244,15 @@
     const views=[{id:'overall',label:'Общий зачёт',icon:'assets/icons/overall.png'},{id:'feed',label:'Лента бюллетеней',icon:'assets/icons/vote-feed.png'}].concat(cats.map(function(category,index){return {id:'category-'+index,label:category,icon:nominationIcons[category]};}));
     let carouselIndex=0;
     let activeView='overall';
-    function carouselArt(item){
-      if(!item.icon)return '<span class="carousel-art"><span class="carousel-utility-icon" aria-hidden="true">'+item.emoji+'</span></span>';
-      const alt=item.label==='NEXT GEN'?'NEXT GEY':item.label;
-      return '<span class="carousel-art"><img class="carousel-icon" src="'+esc(item.icon)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async"></span>';
-    }
+    const jump=document.querySelector('#jump');
+    views.slice(2).forEach(item=>jump.add(new Option(item.label,item.id)));
+    jump.addEventListener('change',()=>setActiveView(jump.value));
+    document.querySelectorAll('[data-section]').forEach(button=>button.addEventListener('click',()=>setActiveView(button.dataset.section)));
     let carouselAnimationTimer=0;
     function renderCarousel(direction){
       const total=views.length;
       const indexes=[(carouselIndex+total-1)%total,carouselIndex,(carouselIndex+1)%total];
-      const positions=['side','center','side'];
+      
       const stage=document.querySelector('#carousel-stage');
       stage.classList.remove('carousel-turn-next','carousel-turn-prev');
       if(carouselAnimationTimer)window.clearTimeout(carouselAnimationTimer);
@@ -280,20 +264,26 @@
       }
       stage.innerHTML=indexes.map(function(index,position){
         const item=views[index];
-        return '<button type="button" class="carousel-item carousel-item--'+positions[position]+'" data-carousel-index="'+index+'" aria-label="'+(position===1?'Текущий раздел: ':'Выбрать раздел: ')+esc(item.label)+'" title="'+(position===1?'Текущий раздел':'Перейти к разделу')+': '+esc(item.label)+'"'+(position===1?' aria-current="true"':'')+'>'+carouselArt(item)+'<span class="'+(position===1?'visually-hidden':'carousel-item-label')+'">'+esc(item.label)+'</span></button>';
+        const art='<img class="carousel-icon" alt="" src="'+esc(item.icon)+'" decoding="async" onerror="this.hidden=true">';
+        if(position===1)return '<div class="carousel-item carousel-item--center"><span>'+art+'</span><div id="carousel-current-label"><small>'+String(index+1).padStart(2,'0')+' / '+total+'</small>'+esc(item.label)+'</div></div>';
+        return '<button class="carousel-item carousel-item--side" data-carousel-index="'+index+'" aria-label="'+esc(item.label)+'"><span>'+art+'</span><span>'+esc(item.label)+'</span></button>';
       }).join('');
-      document.querySelector('#carousel-current-label').textContent=views[carouselIndex].label;
-      document.querySelector('#carousel-index').textContent=(carouselIndex+1)+' / '+total;
     }
     function selectView(id){
       activeView=id;
+      jump.value=id.startsWith('category-')?id:'';
+      jump.parentElement.classList.toggle('active',!!jump.value);
+      document.querySelectorAll('[data-section]').forEach(button=>{
+        if(button.dataset.section===id)button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      });
       document.querySelector('#overall-panel').hidden=id!=='overall';
       document.querySelector('#feed-panel').hidden=id!=='feed';
       document.querySelectorAll('.category-panel').forEach(function(panel){panel.hidden=panel.id!==id;});
     }
     function setActiveView(idOrIndex){
       const index=typeof idOrIndex==='number'?idOrIndex:views.findIndex(function(view){return view.id===idOrIndex;});
-      if(index<0)return;
+      if(index<0&&typeof idOrIndex!=='number')return;
       const next=((index%views.length)+views.length)%views.length;
       const delta=next-carouselIndex;
       let direction=0;
@@ -399,7 +389,7 @@
           }).join('');
           return '<li><div class="overall-category-line"><span>'+esc(category)+'</span><strong>'+group.count+' из '+categoryBallotCounts[category]+'</strong></div><button type="button" class="voter-toggle" aria-expanded="false" aria-controls="'+voterId+'" data-voter-toggle="'+voterId+'">Кто голосовал <span class="toggle-count">'+group.count+'</span></button><div class="voter-list overall-category-voters" id="'+voterId+'" hidden><ul>'+voters+'</ul></div></li>';
         }).join('');
-        return '<tr class="'+rowClass(item.name)+'"><td class="place">'+rankLabel(entries,index,true)+'</td><td><div class="candidate-name">'+esc(item.name)+'</div><div class="candidate-tools"><button type="button" class="voter-toggle" aria-expanded="false" aria-controls="'+listId+'" data-voter-toggle="'+listId+'">Номинации <span class="toggle-count">'+Object.keys(item.categories).length+'</span></button></div><div class="voter-list overall-category-votes" id="'+listId+'" hidden><ul>'+categories+'</ul></div></td><td class="num">'+item.count+'</td></tr>';
+        return '<tr class="'+rowClass(item.name)+'"><td class="place">'+rankLabel(entries,index,true)+'</td><td>'+scoreline(item,entries,'<button type="button" class="voter-toggle" aria-expanded="false" aria-controls="'+listId+'" data-voter-toggle="'+listId+'">Номинации <span class="toggle-count">'+Object.keys(item.categories).length+'</span></button>')+'<div class="voter-list overall-category-votes" id="'+listId+'" hidden><ul>'+categories+'</ul></div></td><td class="num">'+item.count+'</td></tr>';
       }).join('');
     }
     function renderCategory(category,categoryIndex,ballots){
@@ -416,13 +406,13 @@
       const rows=entries.map(function(item,index){
         const voterId='voters-'+categoryIndex+'-'+index;
         const voterEntries=item.voters.map(function(voter){const href=voter.postUrl||('https://t.me/slay_awards/'+voter.id);const dateText=formatDateTime(voter.publishedAt,voter.date);return '<li><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(voter.author)+'</a>'+(dateText?'<time'+(voter.publishedAt?' datetime="'+esc(voter.publishedAt)+'"':'')+'>'+esc(dateText)+'</time>':'')+'</li>';}).join('');
-        return '<tr class="'+rowClass(item.name)+'"><td class="place">'+rankLabel(entries,index,false)+'</td><td><div class="candidate-name">'+esc(item.name)+'</div><div class="candidate-tools"><button type="button" class="voter-toggle" aria-expanded="false" aria-controls="'+voterId+'" data-voter-toggle="'+voterId+'">Кто голосовал <span class="toggle-count">'+item.count+'</span></button></div><div class="voter-list" id="'+voterId+'" hidden><ul>'+voterEntries+'</ul></div></td><td class="num">'+item.count+'<span class="vote-share">из '+valid+'</span></td></tr>';
+        return '<tr class="'+rowClass(item.name)+'"><td class="place">'+rankLabel(entries,index,false)+'</td><td>'+scoreline(item,entries,'<button type="button" class="voter-toggle" aria-expanded="false" aria-controls="'+voterId+'" data-voter-toggle="'+voterId+'">Кто голосовал <span class="toggle-count">'+item.count+'</span></button>')+'<div class="voter-list" id="'+voterId+'" hidden><ul>'+voterEntries+'</ul></div></td><td class="num">'+item.count+'<span class="vote-share">из '+valid+'</span></td></tr>';
       }).join('');
-      return '<section class="category-panel" id="category-'+categoryIndex+'" role="tabpanel" aria-labelledby="carousel-current-label" hidden><div class="section-heading"><div><p class="eyebrow">Номинация</p><h2>'+esc(category)+'</h2></div><span class="ballot-counter">'+valid+' бюллетеней</span></div><p class="section-help">Кандидаты отсортированы по голосам. Нажми «Кто голосовал», чтобы раскрыть список; имя голосовавшего ведёт к его посту.</p><table><thead><tr><th>Место</th><th>Кандидат / вариант</th><th class="num">Голоса</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+      return '<section class="category-panel" id="category-'+categoryIndex+'" role="tabpanel" aria-labelledby="carousel-current-label" hidden><div class="section-heading"><div><h2>Результаты голосования</h2></div><span class="ballot-counter">'+ballotLabel(valid)+'</span></div><p class="section-help">Пропуски не входят в число голосов. В списке «Кто голосовал» нажми на имя, чтобы открыть пост в Telegram.</p><table><thead><tr><th>Место</th><th>Кандидат / вариант</th><th class="num">Голоса</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
     }
     function renderFeed(ballots){
       const newest=ballots.slice().sort(function(a,b){return Number(b.id)-Number(a.id);});
-      document.querySelector('#feedcount').textContent=newest.length+' бюллетеней';
+      document.querySelector('#feedcount').textContent=ballotLabel(newest.length);
       document.querySelector('#feed-list').innerHTML=newest.map(function(ballot,index){
         const votes=ballot.votes||{};
         const choices=cats.map(function(category){
@@ -433,7 +423,7 @@
         const author=ballot.author||'Автор не указан';
         const count=cats.filter(function(category){return Boolean(canonicalCandidate(votes[category],category));}).length;
         const postUrl=ballot.postUrl||('https://t.me/slay_awards/'+ballot.id);
-        return '<details class="feed-card"'+(index===0?' open':'')+'><summary><span class="feed-author">'+esc(author)+'</span><span class="feed-meta">'+esc(formatDateTime(ballot.publishedAt,ballot.date))+' · '+count+' из '+cats.length+' номинаций</span><span class="feed-open-hint">Открыть бюллетень</span></summary><div class="ballot-grid">'+choices+'</div><a class="feed-source" href="'+esc(postUrl)+'" target="_blank" rel="noopener noreferrer">Открыть исходный пост в Telegram ↗</a></details>';
+        return '<details class="feed-card"'+(index===0?' open':'')+'><summary><span class="feed-author">'+esc(author)+'</span><span class="feed-meta">'+esc(formatDateTime(ballot.publishedAt,ballot.date))+' · '+count+' из '+cats.length+' номинаций</span></summary><div class="ballot-grid">'+choices+'</div><a class="feed-source" href="'+esc(postUrl)+'" target="_blank" rel="noopener noreferrer">Открыть исходный пост в Telegram ↗</a></details>';
       }).join('');
     }
     document.querySelector('#carousel-stage').addEventListener('click',function(event){
@@ -479,16 +469,15 @@
         if(data.updatedAt===last)return;
         last=data.updatedAt;
         const activeId=activeView;
-        renderCarousel();
         renderOverall(data.ballots||[]);
-        document.querySelector('#ballotcount').textContent=(data.ballots||[]).length+' бюллетеней';
+        document.querySelector('#ballotcount').textContent=ballotLabel((data.ballots||[]).length);
         renderFeed(data.ballots||[]);
         document.querySelector('#category-panels').innerHTML=cats.map(function(category,index){return renderCategory(category,index,data.ballots||[]);}).join('');
         setActiveView(activeId);
         const updated=new Date(data.updatedAt);
-        document.querySelector('#status').textContent='Данные обновлены: '+updated.toLocaleString('ru-RU')+' · проверка каждые 5 минут';
+        document.querySelector('#status').textContent='Обновлено '+formatDateTime(updated)+' МСК';
       }catch(error){
-        document.querySelector('#status').innerHTML='<span class="error">Не удалось обновить данные; показываю последнюю сохранённую версию.</span>';
+        document.querySelector('#status').innerHTML='<span class="error">Не удалось обновить данные. Повторим через 5 минут.</span>';
       }
     }
     renderCarousel();
